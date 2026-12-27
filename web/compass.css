@@ -1,0 +1,128 @@
+.pk-compass {
+  width: 100%;
+  color: #172644;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pk-compass svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.pk-compass text {
+  text-anchor: middle;
+  fill: currentColor;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.35px;
+  pointer-events: none;
+}
+
+.pk-compass .pk-degree {
+  fill: #596985;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.pk-compass .pk-direction {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pk-compass .pk-rim, .pk-compass .pk-ring {
+  fill: none;
+  stroke: #c6d0e1;
+  stroke-width: 1;
+}
+
+.pk-compass .pk-ring {
+  stroke-dasharray: 1 4.1;
+  stroke-width: 2;
+}
+
+.pk-compass .pk-major { stroke: #172644; stroke-width: 2; }
+.pk-compass .pk-medium { stroke: #52617d; stroke-width: 1.5; }
+.pk-compass .pk-minor { stroke: #96a4bd; stroke-width: 1; }
+
+.pk-compass .pk-sector { outline: none; }
+.pk-compass .pk-wedge {
+  fill: #fff;
+  stroke: #dce2ed;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: fill .18s, stroke .18s;
+}
+
+.pk-compass .pk-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .pk-compass .pk-sector:hover .pk-wedge {
+    fill: #f0ebff;
+    stroke: #bfa6f6;
+  }
+}
+
+.pk-compass .pk-sector[aria-checked="true"] { color: white; }
+.pk-compass .pk-sector[aria-checked="true"] .pk-wedge {
+  fill: #6d28d9;
+  stroke: #6d28d9;
+}
+
+.pk-compass .pk-sector:focus-visible .pk-wedge {
+  stroke: #15203c;
+  stroke-width: 4;
+}
+
+.pk-compass .pk-needle {
+  transform-origin: 0 0;
+  transform-box: view-box;
+  transition: transform .42s cubic-bezier(.2, .8, .28, 1);
+  pointer-events: none;
+}
+
+.pk-compass.pk-dragging svg { cursor: grabbing; }
+.pk-compass.pk-dragging .pk-needle { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-compass .pk-needle, .pk-compass .pk-wedge { transition: none; }
+}
+
+[data-theme=dark] .pk-compass { color: #eeeef5; }
+[data-theme=dark] .pk-compass .pk-degree { fill: #b8b8c8; }
+[data-theme=dark] .pk-compass .pk-rim,
+[data-theme=dark] .pk-compass .pk-ring { stroke: #40404b; }
+[data-theme=dark] .pk-compass .pk-major { stroke: #f1effd; }
+[data-theme=dark] .pk-compass .pk-medium { stroke: #ababbd; }
+[data-theme=dark] .pk-compass .pk-minor { stroke: #737384; }
+[data-theme=dark] .pk-compass .pk-sector[aria-checked=false] .pk-wedge {
+  fill: #19191e;
+  stroke: #35353e;
+}
+@media (hover: hover) {
+  [data-theme=dark] .pk-compass .pk-sector[aria-checked=false]:hover .pk-wedge {
+    fill: #2b233d;
+    stroke: #9171ce;
+  }
+}
+[data-theme=dark] .pk-compass .pk-sector[aria-checked]:focus-visible .pk-wedge { stroke: #ded1ff; }
+[data-theme=dark] .pk-compass .pk-needle path:first-child { fill: #111116; stroke: #111116; }
+[data-theme=dark] .pk-compass {
+  --rose-front: #393944;
+  --rose-back: #23232b;
+  --tail-front: #9e9eae;
+  --tail-back: #f3f3fb;
+}

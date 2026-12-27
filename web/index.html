@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PruvaKalkan</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./compass.css">
+<script defer src="./compass.js"></script>
+<script defer src="./type.js"></script>
+<script defer src="./report.js"></script>
+<script defer src="./sonar.js"></script>
+<script defer src="./voyage.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><svg viewBox="0 0 40 42" width="36" height="38" aria-hidden="true">
+    <path fill="#6d28d9" d="M20 1 37 8v9c0 11-7 19-17 24C10 36 3 28 3 17V8Z"/>
+    <path fill="white" d="m20 6 10 19-10-5-10 5zM7 23l13 5 13-5-13 12z"/>
+    <path fill="#c8afff" d="M20 6v14l10 5zM20 28v7l13-12z"/>
+  </svg>PruvaKalkan</div>
+  <nav><button id="home" aria-pressed="true" data-t="home"></button><button id="chart" aria-pressed="false" data-t="chart"></button></nav>
+  <div class="tools">
+    <button id="tr" lang="tr" aria-label="Türkçe">TR</button><span>/</span><button id="en" lang="en" aria-label="English">EN</button>
+    <button id="theme" type="button" aria-label="Açık temaya geç">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14a9 9 0 0 1-10.9-11A9.1 9.1 0 1 0 20.8 14Z"/></svg>
+    </button>
+    <button id="settings" data-label="settings" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <div class="identity">
+    <button id="risk" popovertarget="choices"><span id="level"></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div popover id="choices">
+      <strong id="explanation"></strong><p id="reason"></p>
+      <button id="kritik">MV Piri Reis I <small data-t="critical"></small></button>
+      <button id="makine">MV Ufuk <small data-t="high"></small></button>
+      <button id="erisim">MV Mercan <small data-t="medium"></small></button>
+      <button id="dusuk">MV Marmara Yıldızı <small data-t="low"></small></button>
+    </div>
+    <h1 id="vessel"></h1>
+    <div class="meta">
+      <button id="locate"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="place"></span></button>
+      <span id="number"></span><span id="mode"></span>
+    </div>
+    <div class="transport">
+      <button id="play"></button>
+      <button id="rewind" data-label="rewind"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+      <select id="speed" data-label="speed"><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      <span id="step"></span>
+      <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="silent" d="m16 9 6 6m-6 0 6-6"/><path class="audible" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+      <button id="download" data-label="download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-t="report"></span></button>
+    </div>
+      <div id="playback" hidden>
+        <div class="play-track" aria-hidden="true"><i id="elapsed"></i></div>
+        <div class="play-line"><strong id="phase"></strong><span id="clock"></span></div>
+        <div id="caption" role="status" aria-atomic="true"></div>
+      </div>
+  </div>
+  <section id="agents">
+    <div id="compass"></div>
+    <p id="compassHint"></p>
+    <div class="report">
+      <div class="row">
+        <h2 id="role"></h2>
+        <div class="pager">
+          <button id="prev" data-label="prev"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+          <span id="count"></span>
+          <button id="next" data-label="next"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div aria-live="polite"><h3 id="decision"></h3><p id="detail"></p></div>
+    </div>
+  </section>
+  <div id="voyage">
+    <img id="coast" src="./coast-night.svg" width="760" height="270" alt="">
+    <img id="ship" src="./ship-night.svg" width="760" height="270" alt="">
+    <svg id="shipMotion" viewBox="0 0 760 270" aria-hidden="true"></svg>
+  </div>
+  <section id="timeline">
+    <div class="row"><h2 data-t="timeline"></h2><small>UTC</small></div>
+    <ol id="events"></ol>
+  </section>
+  <section id="mapInfo" hidden>
+    <div id="mapEvents"></div>
+    <p id="eventDetail" aria-live="polite"></p>
+  </section>
+  <section id="map" hidden>
+    <div id="world">
+      <img src="./map.svg" width="1400" height="800" alt="">
+      <div id="labels">
+        <span style="left:45%;top:6.5%" data-t="black"></span>
+        <span style="left:49.143%;top:93.375%" data-t="sea"></span>
+        <span style="left:27.286%;top:43.5%" data-t="eu"></span>
+        <span style="left:75%;top:49.75%" data-t="asia"></span>
+      </div>
+      <div id="marker"><b id="tag"></b></div>
+    </div>
+    <svg id="mapMotion" aria-hidden="true"></svg>
+    <small data-t="schematic"></small>
+    <div class="maptools">
+      <button id="layers" aria-pressed="true" data-label="layers"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></button>
+      <button id="plus" data-label="plus">+</button><button id="minus" data-label="minus">−</button>
+    </div>
+  </section>
+</main>
+<div id="notice" role="status" hidden></div>
+<dialog id="options" aria-labelledby="title">
+  <div class="row"><h2 id="title" data-t="settings"></h2><button id="close" data-label="close">×</button></div>
+  <p data-t="about"></p>
+  <button id="demo" data-t="demo"></button>
+    <button id="textReport" disabled></button>
+  <hr>
+  <strong data-t="live"></strong><p id="availability"></p>
+  <label><input id="agree" type="checkbox" disabled><span data-t="agree"></span></label>
+  <button id="run" disabled data-t="run"></button>
+</dialog>
+</body>
+</html>
